@@ -1,0 +1,10 @@
+package com.icet.service;
+
+import com.icet.dto.SubjectDto;
+
+import java.util.List;
+
+public interface SubjectService {
+    void addSubject(SubjectDto subjectDto);
+    List<SubjectDto> getAllSubjects();
+}
