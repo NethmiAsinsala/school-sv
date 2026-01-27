@@ -3,6 +3,7 @@ package com.icet.controller;
 import com.icet.dto.AcademicYearDto;
 import com.icet.service.AcademicYearService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,15 +13,17 @@ import java.util.List;
 @CrossOrigin
 @RequiredArgsConstructor
 public class AcademicYearController {
-    private final AcademicYearService academicYearServiceervice;
+
+    private final AcademicYearService service;
+
 
     @PostMapping("/add")
     public void addYear(@RequestBody AcademicYearDto dto) {
-        academicYearServiceervice.addYear(dto);
+        service.addYear(dto);
     }
 
     @GetMapping("/get-all")
     public List<AcademicYearDto> getAll() {
-        return academicYearServiceervice.getAllYears();
+        return service.getAllYears();
     }
 }
